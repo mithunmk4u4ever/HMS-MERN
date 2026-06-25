@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const c = require('../controllers/labController');
+const { protect } = require('../middleware/auth');
+router.use(protect);
+router.route('/').get(c.getAll).post(c.create);
+router.get('/:id', c.getOne);
+router.put('/:id/results', c.updateResults);
+router.put('/:id/advance', c.advanceStatus);
+router.delete('/:id', c.remove);
+module.exports = router;
